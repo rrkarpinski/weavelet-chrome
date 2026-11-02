@@ -14,7 +14,7 @@ const LB_CLASS      = 'lb-word';
 const LB_TOOLTIP_ID = 'lb-tooltip-el';
 const LB_STYLE_ID   = 'lb-styles';
 
-let mixedCount = 0;
+let wovenCount = 0;
 let rawPageText  = '';
 
 // ── Styles ────────────────────────────────────────────────────────────────────
@@ -267,7 +267,7 @@ function processTextNode(textNode, ac, rand) {
     span.dataset.native      = original;
     span.dataset.rawTransLine = entry.rawTransLine;
     frag.appendChild(span);
-    mixedCount++;
+    wovenCount++;
     cursor = end;
   }
   if (cursor < text.length) {
@@ -379,7 +379,7 @@ let globalVocabNativeSet = null;
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg.type === 'GET_STATS') {
-    sendResponse({ count: mixedCount });
+    sendResponse({ count: wovenCount });
     return true;
   }
   if (msg.type === 'GET_SENTENCE_STATS') {
