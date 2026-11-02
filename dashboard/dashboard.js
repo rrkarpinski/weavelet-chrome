@@ -377,6 +377,8 @@ document.getElementById('btn-create-profile-cancel').addEventListener('click', (
   document.getElementById('modal-new-profile').style.display = 'none';
 });
 
+document.getElementById('new-profile-file-hint').textContent = t('vocab_upload_hint');
+
 
 // ── Import profile ────────────────────────────────────────────────────────────
 document.getElementById('btn-import-profile').addEventListener('click', () => {

@@ -3,13 +3,26 @@
 ### TODO:
 - figure out processing for ES, DE, RU, JP
 - add source word freq stats and implement target-source matching that uses it
-- add option to flag a word in tooltip - as incorrect or just avoid injecting it
+- add option to flag a word in tooltip - flag as incorrect or disable it
 - QOL add info when was the last vocab update - reminder to keep it up to date
-- figure out tokenisation for languages without whitespace or puctuation - currently used got analytics in dashboard
+- figure out tokenisation for languages without whitespace or puctuation - used for analytics in dashboard
 - ADD CONFIRMATION ON PROFILE DELETE!!!
++ localisation in chrome store?
++ privacy settings chrome store
+- clasify vocab into level A1 etc and blend using levles not %
+- premade wordbanks
+- use google translate to get morphology? or even better -to get matching translation??? possible?
+- fix analytics - currently only collected on popup open
+- check duo downloader working on phone
+- blend rate should change number of known words substituted NOT the number of substitutions e.g. with 2 known words at 50% all instances of 1 of the words should be substituted, not half of each words instances
 
 
-## [0.9.3] -
+## [0.9.3] - 2026-09-17
+### Added
+- word bank file format requirements and hint about duolingo import during profile creation
+- bare minimum chrome.i18n localisation files to allow for internationalized listing page
+
+## [0.9.3] - 2026-08-25
 ### Added
 - RTL handling in `content.js`: replacement spans whose target-language text matches Hebrew/Arabic Unicode ranges now get `dir="rtl"` set automatically, detected from the replacement text itself rather than the profile's language code — no storage/messaging changes needed, and inert for any non-RTL script (existing EN/PL behavior unchanged).
 - Localized soft warning (`native_lang_script_warning`) shown under the native-language field in the new-profile modal when the typed code is `zh`/`ja`/`th` — flags that whitespace-less scripts don't tokenize well as a native language for the Aho-Corasick word-boundary check, without blocking profile creation.
