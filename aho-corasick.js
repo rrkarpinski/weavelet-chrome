@@ -1,5 +1,5 @@
 /**
- * Aho-Corasick — LingoBlend (Chrome MV3)
+ * Aho-Corasick — Weavelet (Chrome MV3)
  * v0.6.0: addEntry() replaces addPattern() — registers all forms (or translations
  * as fallback) as patterns, all pointing to the same entry object.
  * v0.8.3: restored translations fallback (removed in v0.6.5) — server-side

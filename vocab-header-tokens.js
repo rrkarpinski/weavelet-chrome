@@ -1,5 +1,5 @@
 /**
- * vocab-header-tokens.js — LingoBlend shared constant
+ * vocab-header-tokens.js — Weavelet shared constant
  * Single source of truth for recognized vocab CSV header tokens.
  * Consumed by content.js (classic script, via manifest content_scripts)
  * and vocab-import.js (ES module, via dashboard.html's classic <script>

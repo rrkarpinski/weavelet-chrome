@@ -1,5 +1,5 @@
 /**
- * enrichment-controller.js — LingoBlend shared ES module
+ * enrichment-controller.js — Weavelet shared ES module
  *
  * Owns every DECISION about talking to the enrichment server: when to poll,
  * how often, when to auto-fetch a finished result, how to classify outcomes,
@@ -45,7 +45,7 @@ import { uploadVocab, getJobStatus, getJobResult, jobCreatedAt } from './enrichm
 // Single place to change when moving from local dev to the eventual Render URL.
 // Must also match a host_permissions entry in manifest.json.
 // const ENRICHMENT_API_BASE_URL = 'http://localhost:8000'; // local dev
-const ENRICHMENT_API_BASE_URL = 'https://lingoblend-processing.onrender.com';
+const ENRICHMENT_API_BASE_URL = 'https://weavelet-processing.onrender.com';
 const ENRICH_POLL_INTERVAL_MS = 4000;
 
 // ── Injected context ──────────────────────────────────────────────────────

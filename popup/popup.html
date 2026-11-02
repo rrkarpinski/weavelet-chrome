@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LingoBlend</title>
+<title>Weavelet</title>
 <link rel="stylesheet" href="popup.css">
 </head>
 <body>
 
 <header>
-  <img src="../icons/icon48.png" class="logo" alt="LingoBlend">
-  <span class="app-name" data-i18n="app_name">LingoBlend</span>
+  <img src="../icons/icon48.png" class="logo" alt="Weavelet">
+  <span class="app-name" data-i18n="app_name">Weavelet</span>
 
   <!-- Profile badge — hidden entirely when no profiles exist -->
   <div class="profile-badge-wrap" id="profile-badge-wrap" hidden>
@@ -33,7 +33,7 @@
     </svg>
   </button>
 
-  <label class="toggle" title="Enable blending" id="toggle-wrap" hidden data-i18n-title="tooltip_enable_blending">
+  <label class="toggle" title="Enable weaving" id="toggle-wrap" hidden data-i18n-title="tooltip_enable_weaving">
     <input type="checkbox" id="chk-enabled">
     <span class="slider"></span>
   </label>
@@ -41,7 +41,7 @@
 
 <!-- No-profile state: only shown when profiles object is empty -->
 <div id="no-profile-panel" class="no-profile-panel" hidden>
-  <p class="no-profile-msg" data-i18n="no_profile_msg">You don't have a profile yet. Create one to start blending vocabulary into pages you browse.</p>
+  <p class="no-profile-msg" data-i18n="no_profile_msg">You don't have a profile yet. Create one to start weaving vocabulary into pages you browse.</p>
   <button class="btn-primary" id="btn-create-first-profile" data-i18n="btn_create_profile">Create Profile</button>
 </div>
 
@@ -59,14 +59,14 @@
   <!-- Rate card -->
   <div class="card card-rate">
     <div class="rate-row">
-      <span class="card-label" data-i18n="blend_rate_label">Blend rate</span>
+      <span class="card-label" data-i18n="weave_density_label">Weave density</span>
       <strong id="rate-val">100%</strong>
     </div>
     <input type="range" id="rate-slider" min="0" max="100" value="100">
   </div>
 
   <p class="lang-mismatch-notice" id="lang-mismatch-notice" hidden></p>
-  <p class="page-stats muted" id="page-stats" data-i18n="page_stats_default">Open a page to start blending</p>
+  <p class="page-stats muted" id="page-stats" data-i18n="page_stats_default">Open a page to start weaving</p>
 
   <div class="sentence-stats" id="sentence-stats" hidden></div>
 

@@ -1,4 +1,4 @@
 {
-  "appName": { "message": "LingoBlend", "description": "Extension name" },
-  "appDescription": { "message": "Feel bilingual from day one of your language learning journey. Blend the vocabulary you're learning into your everyday web browsing.", "description": "Short extension description" }
+  "appName": { "message": "Weavelet", "description": "Extension name" },
+  "appDescription": { "message": "Weaves a little bit of the language you're learning into the content you already understand.", "description": "Short extension description" }
 }

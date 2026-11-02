@@ -1,9 +1,9 @@
 /**
- * LingoBlend popup script — v0.8.0
+ * Weavelet popup script — v0.8.0
  * Vocabulary import/management removed entirely — now dashboard-only.
  * Popup shows a "Create Profile" CTA when no profiles exist, redirecting
  * to dashboard.html#profiles&new=1. Otherwise shows profile switcher,
- * blend-rate slider, refresh button, stats, and site mute control.
+ * weave-density slider, refresh button, stats, and site mute control.
  * Added: i18n support via ../i18n.js — all user-facing strings now use t().
  */
 
@@ -183,8 +183,8 @@ function queryAndRenderStats(tabId) {
       return;
     }
     pageStats.textContent = resp.count > 0
-      ? t('words_blended', { count: resp.count })
-      : t('words_blended_zero');
+      ? t('words_woven', { count: resp.count })
+      : t('words_woven_zero');
     pageStats.className = resp.count > 0 ? 'page-stats success' : 'page-stats muted';
   });
 

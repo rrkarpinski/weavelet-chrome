@@ -1,5 +1,5 @@
 /**
-* LingoBlend background script — v0.9.3
+* Weavelet background script — v0.9.3
 * starts empty if no profiles exist; popup prompts user to create one.
 */
 

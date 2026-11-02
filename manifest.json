@@ -9,7 +9,7 @@
     "activeTab"
   ],
   "host_permissions": [
-    "https://lingoblend-processing.onrender.com/*"
+    "https://weavelet-processing.onrender.com/*"
   ],
   "icons": {
     "48": "icons/icon48.png",

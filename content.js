@@ -1,5 +1,5 @@
 /**
- * LingoBlend content script — Chrome MV3 — v0.6.0
+ * Weavelet content script — Chrome MV3 — v0.6.0
  * Changes from v0.5.0:
  *   - parseVocab: reads col3 (forms), splits by comma, stores forms: string[].
  *     translations stored as string[] (comma-split). rawTransLine = translations column string.
@@ -14,7 +14,7 @@ const LB_CLASS      = 'lb-word';
 const LB_TOOLTIP_ID = 'lb-tooltip-el';
 const LB_STYLE_ID   = 'lb-styles';
 
-let blendedCount = 0;
+let mixedCount = 0;
 let rawPageText  = '';
 
 // ── Styles ────────────────────────────────────────────────────────────────────
@@ -267,7 +267,7 @@ function processTextNode(textNode, ac, rand) {
     span.dataset.native      = original;
     span.dataset.rawTransLine = entry.rawTransLine;
     frag.appendChild(span);
-    blendedCount++;
+    mixedCount++;
     cursor = end;
   }
   if (cursor < text.length) {
@@ -379,7 +379,7 @@ let globalVocabNativeSet = null;
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg.type === 'GET_STATS') {
-    sendResponse({ count: blendedCount });
+    sendResponse({ count: mixedCount });
     return true;
   }
   if (msg.type === 'GET_SENTENCE_STATS') {

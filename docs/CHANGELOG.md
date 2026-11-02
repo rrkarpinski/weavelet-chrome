@@ -1,4 +1,4 @@
-# LingoBlend — Changelog
+# Weavelet — Changelog
 
 ### TODO:
 - figure out processing for ES, DE, RU, JP
@@ -9,13 +9,17 @@
 - ADD CONFIRMATION ON PROFILE DELETE!!!
 + localisation in chrome store?
 + privacy settings chrome store
-- clasify vocab into level A1 etc and blend using levles not %
+- clasify vocab into level A1 etc and weave using levles not %
 - premade wordbanks
 - use google translate to get morphology? or even better -to get matching translation??? possible?
 - fix analytics - currently only collected on popup open
 - check duo downloader working on phone
-- blend rate should change number of known words substituted NOT the number of substitutions e.g. with 2 known words at 50% all instances of 1 of the words should be substituted, not half of each words instances
+- weave density should change number of known words substituted NOT the number of substitutions e.g. with 2 known words at 50% all instances of 1 of the words should be substituted, not half of each words instances
 
+## [0.9.3] - 2026-09-17
+### Changed
+**NEW EXTENSION NAME - Weavelet**
+- changed all references to LingoBlend and blending (except in CHANGELOG) to Weavelet and weaving
 
 ## [0.9.3] - 2026-09-17
 ### Added
@@ -27,7 +31,7 @@
 - RTL handling in `content.js`: replacement spans whose target-language text matches Hebrew/Arabic Unicode ranges now get `dir="rtl"` set automatically, detected from the replacement text itself rather than the profile's language code — no storage/messaging changes needed, and inert for any non-RTL script (existing EN/PL behavior unchanged).
 - Localized soft warning (`native_lang_script_warning`) shown under the native-language field in the new-profile modal when the typed code is `zh`/`ja`/`th` — flags that whitespace-less scripts don't tokenize well as a native language for the Aho-Corasick word-boundary check, without blocking profile creation.
 ### Changed
-- profile export file name now includes profile name `lingoblend-profile-{profile.name}-{profile.id}.json`
+- profile export file name now includes profile name `weavelet-profile-{profile.name}-{profile.id}.json`
 - `dashboard.html`: native/target language fields in the new-profile modal changed from fixed `<select>` dropdowns to free-text `<input list="lang-suggestions">` inputs backed by one shared `<datalist>` — any language code can now be entered for either field; the datalist only supplies suggestions, it never restricts input.
 - `dashboard.js`: removed the `LANG_LABELS` lookup table — profile-card language badges now render via `.toUpperCase()` directly, since every existing entry was already just the key uppercased. Scales to arbitrary typed codes with nothing to maintain.
 - renamed `generateUUID()` to `generateProfileId()` to accurately describe that it's a 64-bit token created from 8 random bytes, not a 128-bit RFC4122 UUID

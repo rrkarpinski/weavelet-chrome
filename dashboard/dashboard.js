@@ -61,7 +61,7 @@ fetch(chrome.runtime.getURL('manifest.json'))
 // ── State ─────────────────────────────────────────────────────────────────────
 let globalRows = [];
 let globalColNames = ['target', 'translations'];
-let globalVocabName = 'lingoblend-vocab';
+let globalVocabName = 'weavelet-vocab';
 let globalProfiles = {};
 let globalActiveId = '';
 
@@ -97,7 +97,7 @@ chrome.storage.local.get(['vocabText', 'vocabName', 'vocabColNames', 'disabledHo
     renderAnalytics(data.analyticsHistory || []);
 
 
-    globalVocabName = data.vocabName || 'lingoblend-vocab';
+    globalVocabName = data.vocabName || 'weavelet-vocab';
     globalColNames = data.vocabColNames || ['target', 'translations'];
     if (data.vocabText) {
       const delim = data.vocabText.includes('\t') ? '\t' : ';';
@@ -250,7 +250,7 @@ async function setActiveProfile(id) {
     : { rows: [], colNames: ['target', 'translations'] };
   globalRows = parsed.rows;
   globalColNames = parsed.colNames?.length ? parsed.colNames : ['target', 'translations'];
-  globalVocabName = profile.vocabName || 'lingoblend-vocab';
+  globalVocabName = profile.vocabName || 'weavelet-vocab';
   renderVocab(globalRows, globalColNames);
   renderAnalytics(profile.analyticsHistory || []);
   renderBlacklist(profile.disabledHosts || []);
@@ -288,7 +288,7 @@ function exportProfile(id) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `lingoblend-profile-${profile.name.replace(/\s+/g, '_')}-${profile.id.replace(/\s+/g, '_')}.json`;
+  a.download = `weavelet-profile-${profile.name.replace(/\s+/g, '_')}-${profile.id.replace(/\s+/g, '_')}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }

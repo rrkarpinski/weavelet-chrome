@@ -1,5 +1,5 @@
 /**
- * LingoBlend i18n helper — v0.8.0
+ * Weavelet i18n helper — v0.8.0
  * Loads the active UI language dict from localization/{lang}.json and
  * exposes t(key, vars) for lookups with {placeholder} interpolation.
  * No pluralization logic — deliberately linguistically approximate.

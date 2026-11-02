@@ -1,5 +1,5 @@
 /**
- * vocab-import.js — LingoBlend shared ES module
+ * vocab-import.js — Weavelet shared ES module
  * Owns all pure logic for parsing, diffing, merging, and serialising vocab.
  * No DOM, no chrome.storage, no side effects.
  */

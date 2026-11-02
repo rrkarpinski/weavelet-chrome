@@ -1,5 +1,5 @@
 /**
- * enrichment-api.js — LingoBlend shared ES module
+ * enrichment-api.js — Weavelet shared ES module
  * Thin fetch wrapper for the vocab enrichment server. No DOM, no chrome.storage,
  * no UI logic, no i18n — dashboard.js owns all state (job ids, cached results,
  * polling, localized display strings).
