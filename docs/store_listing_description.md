@@ -1,50 +1,20 @@
-## Feel bilingual from day one.
+Learning a new language is hard work — flashcards, courses, exposure, and practice, practice, practice all have their place. But to keep it up, cramming more new words during study time is often not enough. What can help you keep your learning routine going (and enjoy the new language while you're at it 😉) is making it part of your casual, non-study habits, too.
 
-LingoBlend brings the vocabulary you are learning out of flashcards and into the webpages you are already browsing. It blends target-language words from your own word bank into native-language pages, creating a playful form of bilingual code-switching while you browse.
+“Easy to say,” you might think, because slogging through foreign-language articles for immersion can just turn leisure into more hard work.
 
-A word can stay an answer on a flashcard—something you can translate when asked. Or it can become a word that simply makes sense when you see it.
+Weavelet is here precisely to let you interact with the language OUTSIDE of studying, not to make you study it MORE. Imagine you're learning Italian and you've learned that “gatto” refers to the small, furry animal we keep as a pet (aka “cat”). You add “gatto – cat” to Weavelet, and from then on, every “cat” in the browser becomes “gatto”. Whenever the page you're browsing or the discussion you're following mentions that furry companion, you start getting used to thinking about it by its new name: “gatto”.
 
-LingoBlend is built for the second kind of familiarity.
+Same creature, familiar context, different word.
 
-## Words that belong in your life
+To use Weavelet:
+1. Click the extension icon and create a profile: select your native language and your foreign language, then add your vocabulary list — a CSV table of foreign words and their native meanings that you've learned. Write one yourself, export it from another tool, or visit your Duolingo's vocabulary page and use the built-in helper to download it from there.
 
-A language you want to learn should not exist only during lessons, streaks, or review sessions. LingoBlend lets your target-language vocabulary appear in the articles, communities, hobbies, stories, and everyday sites you already enjoy.
+2. Browse normally in your native language. Weavelet finds native words you already know how to express in the foreign language you're learning and replaces them with those words. Click a replacement to peek at the original.
 
-The aim is to make learned words feel less like isolated study material and more like familiar parts of the things, actions, ideas, and interests they describe. As your vocabulary appears in ordinary reading, your interaction with the target language becomes more leisurely, playful and personally relevant. Slowly the foreign language itself becomes more present, relevant and gradually less foreign.
+It works on anything you view in a browser, whether that's the news, a blog, documentation, a cooking recipe, or a chat with an AI assistant. You can disable (mute) it on any websites you choose.
 
-When target-language words appear throughout the reading and routines you already enjoy, the language becomes a more regular part of everyday life—not something you encounter only during lessons or review sessions. That recurring, casual contact can help keep the language present, relevant, and easier to stay engaged with over time.
+Weavelet doesn't generate translations or choose foreign vocabulary for you! It uses precisely the foreign words and native-language translations you've added to your word bank. You decide which words belong there. No machine-generated alternatives that mean something similar but that you haven't learned. No surprise new words, and no need to keep studying when you just want to look up a movie review or shop for groceries.
 
-As your word bank grows, more of your familiar browsing becomes bilingual. That makes progress visible: you can experience the growing reach of the vocabulary you have learned in the reading you already do every day.
+Weavelet brings the new language out of study sessions and into the things you enjoy. Web browsing stays easy to follow, but those few woven-in foreign words gradually become less foreign as you keep encountering them (and less few as you keep learning more 😉). You can tangibly see your progress as the new language increasingly fills your pages, and you can finally interact with it from the start of your journey, before you're ready to dive into fully foreign-language materials.
 
-## Clear context, interesting reading
-
-Learning words is easier when their context is understandable and fun. But at the beginning of language learning, there is often a frustrating choice: use simplified material that may not interest you, or turn the reading you genuinely enjoy into slow, effortful study.
-
-LingoBlend takes a different route. It keeps the surrounding page in your native language, so the topic and meaning remain clear while words from your target language appear inside it.
-
-This gives recently learned and not-yet-automatic words repeated chances to be noticed, recognised, recalled, and connected to meaningful situations—without requiring you to decode a full target-language page first.
-
-## How LingoBlend works
-
-1. Import the vocabulary you are already learning.
-2. Choose how much to blend into pages.
-3. Browse normally. LingoBlend replaces selected matching words in readable webpage text with entries from your target-language word bank.
-4. Hover over a blended word to see the original wording and translation.
-
-## A bridge to immersion
-
-LingoBlend sits between vocabulary study and comfortable target-language content.
-
-Learn new words through flashcards, courses, teachers, apps, or any method that works for you. LingoBlend helps those words leave the flashcard and enter everyday life, preparing you to engage more comfortably with books, articles, videos, communities, and other content in the target language.
-
-It complements rather than replaces genuine target-language input. Grammar, natural phrasing, collocations, listening, conversation, and fluent reading come from using the language itself. LingoBlend’s role is narrower: help learned vocabulary feel familiar and ever-present before full immersion feels approachable.
-
-## Private by design
-
-LingoBlend reads and blends webpage text locally in your browser. No AI is used to process your browsing. Your page text, browsing activity, local word banks, settings, and local analytics stay in your local extension profile.
-
-You can use LingoBlend with a simple local list of target words and translations. You can also choose optional vocabulary enrichment to push what LingoBlend can do even further.
-
-If you choose enrichment, you explicitly submit your vocabulary list for processing. Your webpage text, browsing activity, analytics, and complete local profile are never sent. Enrichment can clean entries, check translations against dictionary data, resolve some ambiguities, and generate additional grammatical forms for broader, more reliable matching.
-
-Enrichment does not use generative AI either—just good old-fashioned NLP techniques: dictionary lookups, morphological analysis, grammatical-form generation, and hand-crafted language-specific rules.
+Happy weaving, and best of luck! :)
