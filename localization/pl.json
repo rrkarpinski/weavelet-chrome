@@ -97,6 +97,6 @@
     "enrich_rows_removed": "{count} słów usuniętych",
     "btn_enrich_overwrite": "Nadpisz lokalne słownictwo",
     "modal_enrich_confirm_title": "Wzbogacić słownictwo?",
-    "modal_enrich_confirm_body": "Wyśle listę słownictwa na serwer wzbogacania, który wyszuka tłumaczenia słownikowe i wygeneruje dodatkowe formy gramatyczne. Może to potrwać kilka minut i zużywa limit Twojego klucza API.",
+    "modal_enrich_confirm_body": "Wyśle listę słownictwa na serwer wzbogacania, który wyszuka tłumaczenia słownikowe i wygeneruje dodatkowe formy gramatyczne. Słowa, dla których brakuje tłumaczenia w słowniku, mogą zostać dodane do wspólnego słownika serwera. Może to potrwać kilka minut i zużywa limit Twojego klucza API.",
     "btn_enrich_confirm": "Tak, wzbogać"
 }
