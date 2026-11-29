@@ -16,6 +16,19 @@
 - check duo downloader working on phone
 - weave density should change number of known words substituted NOT the number of substitutions e.g. with 2 known words at 50% all instances of 1 of the words should be substituted, not half of each words instances
 
+## [0.9.4] - 2026-11-29
+### Changed
+- analytics no longer log individual browsing history: removed the per-session record (hostname, timestamp, per-page coverage and missing words) and the "Session history" list from the dashboard Analytics tab, to simplify the privacy policy
+- analytics are now stored as anonymous running totals only, under the new `analyticsStats` key (replaces `analyticsHistory`): `{ sessions, pctSum, highCov, missing }`. The `missing` word-frequency table is capped at the 200 most frequent entries
+- `utils.js`: added shared `emptyStats()`, `normalizeStats()` and `addSnapshot()`; `addSnapshot()` reads only `avgPct`, `highCoverageCount` and `topMissing`, never the hostname
+- `popup.js`: `saveSnapshot()` no longer receives the hostname and updates the aggregate totals instead of prepending a history entry
+- `dashboard.js`: `renderAnalytics()` now renders from aggregate stats; the Sessions, Avg. coverage and Missing links cards and the missing-links cloud are unchanged in behaviour
+### Removed
+- "Sites" card on the Analytics tab (needed a stored hostname list to count unique sites)
+- "Session history" list on the Analytics tab (`#history-list` in `dashboard.html`) and its `.history-*` styles
+- unused localisation keys: `session_history_title`, `no_history`, `history_pct_coverage`, `history_high_cov`, `history_missing_links`, `sites_label`, `sites_sub`
+- no migration from `analyticsHistory`: the extension is not yet deployed, so there is no old data to convert
+
 ## [0.9.3] - 2026-09-17
 ### Changed
 **NEW EXTENSION NAME - Weavelet**

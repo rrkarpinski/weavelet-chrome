@@ -8,7 +8,7 @@
  */
 
 import { initI18n, t, applyStaticI18n } from '../i18n.js';
-import { escapeHtml } from '../utils.js';
+import { escapeHtml, normalizeStats, addSnapshot } from '../utils.js';
 
 // ── DOM refs ──────────────────────────────────────────────────────────────────
 const chkEnabled = document.getElementById('chk-enabled');
@@ -48,7 +48,7 @@ function syncFlatFromProfile(profile) {
     vocabCount: profile.vocabCount || 0,
     vocabDelimiter: profile.vocabDelimiter || '\t',
     disabledHosts: profile.disabledHosts || [],
-    analyticsHistory: profile.analyticsHistory || [],
+    analyticsStats: normalizeStats(profile.analyticsStats),
     nativeLanguage: profile.nativeLanguage || 'pl'
   };
 }
@@ -191,7 +191,7 @@ function queryAndRenderStats(tabId) {
   chrome.tabs.sendMessage(tabId, { type: 'GET_SENTENCE_STATS' }, resp => {
     if (chrome.runtime.lastError || !resp) return;
     renderSentenceStats(resp);
-    if (resp?.sentenceCount > 0 && currentHostname) saveSnapshot(currentHostname, resp);
+    if (resp?.sentenceCount > 0 && currentHostname) saveSnapshot(resp);
   });
 }
 
@@ -248,16 +248,14 @@ btnDash.addEventListener('click', () => {
 });
 
 // ── Analytics snapshot ────────────────────────────────────────────────────────
-async function saveSnapshot(hostname, sentData) {
-  const data = await chrome.storage.local.get(['analyticsHistory', 'profiles', 'activeProfileId']);
-  let history = data.analyticsHistory || [];
-  history.unshift({ hostname, ts: Date.now(), avgPct: sentData.avgPct, highCoverageCount: sentData.highCoverageCount, topMissing: sentData.topMissing });
-  if (history.length > 200) history = history.slice(0, 200);
+async function saveSnapshot(sentData) {
+  const data = await chrome.storage.local.get(['analyticsStats', 'profiles', 'activeProfileId']);
+  const stats = addSnapshot(normalizeStats(data.analyticsStats), sentData);
 
   const profiles = data.profiles || {};
   const activeId = data.activeProfileId;
-  if (activeId && profiles[activeId]) profiles[activeId].analyticsHistory = history;
-  await chrome.storage.local.set({ analyticsHistory: history, profiles });
+  if (activeId && profiles[activeId]) profiles[activeId].analyticsStats = stats;
+  await chrome.storage.local.set({ analyticsStats: stats, profiles });
 }
 
 // ── Boot ──────────────────────────────────────────────────────────────────────

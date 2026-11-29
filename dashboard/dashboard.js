@@ -1,4 +1,4 @@
-import { escapeHtml, generateProfileId } from '../utils.js';
+import { escapeHtml, generateProfileId, normalizeStats, emptyStats } from '../utils.js';
 import { initI18n, setLang, getLang, t, applyStaticI18n } from '../i18n.js';
 import { delimForFile, detectDelimiter, parseVocabFull, buildDiff, applyMerge, vocabRowsToText } from '../vocab-import.js';
 import { initEnrichmentController, getEnrichStatus, isUploading, maybeStartEnrichPolling,
@@ -14,7 +14,7 @@ document.getElementById('lang-select').addEventListener('change', async e => {
   await setLang(e.target.value);
   applyStaticI18n();
   renderProfiles();
-  renderAnalytics(globalProfiles[globalActiveId]?.analyticsHistory || []);
+  renderAnalytics(globalProfiles[globalActiveId]?.analyticsStats);
   renderVocab(globalRows, globalColNames);
   renderBlacklist(globalProfiles[globalActiveId]?.disabledHosts || []);
 });
@@ -81,7 +81,7 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
 
 
 chrome.storage.local.get(['vocabText', 'vocabName', 'vocabColNames', 'disabledHosts',
-                          'analyticsHistory', 'profiles', 'activeProfileId'])
+                          'analyticsStats', 'profiles', 'activeProfileId'])
   .then(data => {
     globalProfiles = data.profiles || {};
     globalActiveId = data.activeProfileId || '';
@@ -94,7 +94,7 @@ chrome.storage.local.get(['vocabText', 'vocabName', 'vocabColNames', 'disabledHo
 
 
     renderProfiles();
-    renderAnalytics(data.analyticsHistory || []);
+    renderAnalytics(data.analyticsStats);
 
 
     globalVocabName = data.vocabName || 'weavelet-vocab';
@@ -120,7 +120,7 @@ async function syncFlatFromProfile(profile) {
     vocabCount:       profile.vocabCount       || 0,
     vocabDelimiter:   profile.vocabDelimiter   || '\t',
     disabledHosts:    profile.disabledHosts    || [],
-    analyticsHistory: profile.analyticsHistory || [],
+    analyticsStats:   normalizeStats(profile.analyticsStats),
     nativeLanguage:   profile.nativeLanguage   || 'pl'
   });
 }
@@ -252,7 +252,7 @@ async function setActiveProfile(id) {
   globalColNames = parsed.colNames?.length ? parsed.colNames : ['target', 'translations'];
   globalVocabName = profile.vocabName || 'weavelet-vocab';
   renderVocab(globalRows, globalColNames);
-  renderAnalytics(profile.analyticsHistory || []);
+  renderAnalytics(profile.analyticsStats);
   renderBlacklist(profile.disabledHosts || []);
 
   stopEnrichPolling();
@@ -347,7 +347,7 @@ document.getElementById('btn-create-profile-confirm').addEventListener('click', 
     nativeLanguage: nativeLang, targetLanguage: targetLang,
     vocabText, vocabName: file.name.replace(/\.[^.]+$/, ''), vocabCount: rows.length,
     vocabDelimiter: delim, vocabColNames: colNames,
-    analyticsHistory: [], disabledHosts: [],
+    analyticsStats: emptyStats(), disabledHosts: [],
     apiKey: null, pendingEnrichJobId: null, pendingEnrichResult: null, lastEnrichStatus: null,
     createdAt: now, lastUsedAt: now
   };
@@ -364,7 +364,7 @@ document.getElementById('btn-create-profile-confirm').addEventListener('click', 
   globalColNames = colNames;
   globalVocabName = globalProfiles[id].vocabName;
   renderVocab(globalRows, globalColNames);
-  renderAnalytics([]);
+  renderAnalytics(emptyStats());
   renderBlacklist([]);
 
 
@@ -404,30 +404,18 @@ document.getElementById('profile-file-input').addEventListener('change', async e
 
 
 // ══ ANALYTICS TAB ════════════════════════════════════════════════════════════
-function renderAnalytics(history) {
-  const totalSessions = history.length;
-  const sites = new Set(history.map(h => h.hostname)).size;
-  const avgPct = history.length
-    ? Math.round(history.reduce((s, h) => s + h.avgPct, 0) / history.length) : 0;
-  const totalHighCov = history.reduce((s, h) => s + (h.highCoverageCount || 0), 0); //unused - total count of high-coverage sentences across all sessions
-  const missingFreq = {};
-  for (const entry of history)
-    for (const w of (entry.topMissing || []))
-      missingFreq[w] = (missingFreq[w] || 0) + 1;
-  const sortedMissing = Object.entries(missingFreq).sort((a, b) => b[1] - a[1]).slice(0, 60);
+function renderAnalytics(stats) {
+  const s = normalizeStats(stats);
+  const avgPct = s.sessions ? Math.round(s.pctSum / s.sessions) : 0;
+  const sortedMissing = Object.entries(s.missing).sort((a, b) => b[1] - a[1]).slice(0, 60);
   const maxFreq = sortedMissing[0]?.[1] || 1;
 
 
   document.getElementById('summary-cards').innerHTML = `
     <div class="summary-card">
       <span class="card-label">${t('sessions_label')}</span>
-      <span class="card-val">${totalSessions}</span>
+      <span class="card-val">${s.sessions}</span>
       <span class="card-sub">${t('sessions_sub')}</span>
-    </div>
-    <div class="summary-card">
-      <span class="card-label">${t('sites_label')}</span>
-      <span class="card-val">${sites}</span>
-      <span class="card-sub">${t('sites_sub')}</span>
     </div>
     <div class="summary-card">
       <span class="card-label">${t('avg_coverage_card')}</span>
@@ -450,26 +438,6 @@ function renderAnalytics(history) {
       return `<span class="${cls}">${escapeHtml(w)}</span>`;
     }).join('');
   }
-
-
-  const list = document.getElementById('history-list');
-  if (!history.length) {
-    list.innerHTML = `<p class="empty-msg">${t('no_history')}</p>`;
-    return;
-  }
-  list.innerHTML = history.map(h => {
-    const dt = new Date(h.ts);
-    const dateStr = dt.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' });
-    const timeStr = dt.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-    const preview = (h.topMissing || []).slice(0, 6).join(', ');
-    return `<div class="history-row">
-      <span class="history-hostname">${escapeHtml(h.hostname)}</span>
-      <span class="history-ts">${dateStr} ${timeStr}</span>
-      <span class="history-pct">${t('history_pct_coverage', { pct: h.avgPct })}</span>
-      <span class="history-missing">${t('history_high_cov', { count: h.highCoverageCount })}</span>
-      ${preview ? `<span class="history-words">${t('history_missing_links', { list: escapeHtml(preview) })}</span>` : ''}
-    </div>`;
-  }).join('');
 }
 
 
