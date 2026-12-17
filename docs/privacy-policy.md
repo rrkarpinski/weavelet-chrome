@@ -1,3 +1,8 @@
+---
+title: Weavelet Privacy Policy
+layout: default
+---
+
 # Weavelet Privacy Policy
 
 *Last updated: 2026-11-29*
